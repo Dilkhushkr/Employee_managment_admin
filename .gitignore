@@ -23,7 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment files (keep .env.example as the template)
+# Environment files
 .env
 .env.*
-!.env.example
