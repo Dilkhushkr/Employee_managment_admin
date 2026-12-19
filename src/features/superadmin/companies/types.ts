@@ -1,4 +1,4 @@
-/** Body for POST /api/companies. Never includes companyId. */
+/** Body for POST /api/superadmin/companies. Never includes companyId. */
 export interface CreateCompanyRequest {
   companyName: string
   adminName: string

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Loader2 } from 'lucide-react'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 
 interface ButtonProps extends ComponentProps<'button'> {
   variant?: Variant

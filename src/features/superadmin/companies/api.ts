@@ -3,9 +3,9 @@ import { api } from '@/lib/axios'
 import { adminsKeys } from '../admins/api'
 import type { CreateCompanyRequest, CreateCompanyResponse } from './types'
 
-/** POST /api/companies — superadmin only. Creates a company together with its first admin. */
+/** POST /api/superadmin/companies — superadmin only. Creates a company together with its first admin. */
 async function createCompany(body: CreateCompanyRequest): Promise<CreateCompanyResponse> {
-  const { data } = await api.post<CreateCompanyResponse>('/api/companies', body)
+  const { data } = await api.post<CreateCompanyResponse>('/api/superadmin/companies', body)
   return data
 }
 

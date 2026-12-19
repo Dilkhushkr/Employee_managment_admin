@@ -13,7 +13,15 @@ export interface CompanyAdmin {
   companyId: AdminCompany | null
 }
 
+export interface Pagination {
+  page: number
+  limit: number
+  total: number
+  totalPages: number
+}
+
+/** GET /api/superadmin/admins?page=&limit= */
 export interface AdminsResponse {
-  count: number
   admins: CompanyAdmin[]
+  pagination: Pagination
 }

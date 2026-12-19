@@ -6,6 +6,19 @@ export function Skeleton({ width = '100%', height = 14 }: { width?: string | num
   return <span className="skeleton" style={{ width, height }} aria-hidden />
 }
 
+/** Grey placeholder rows shown inside a table body while data loads. */
+export function TableSkeletonRows({ columns, rows = 5 }: { columns: number; rows?: number }) {
+  return Array.from({ length: rows }, (_, r) => (
+    <tr key={r}>
+      {Array.from({ length: columns }, (_, c) => (
+        <td key={c}>
+          <Skeleton width={`${50 + ((r + c) % 3) * 15}%`} />
+        </td>
+      ))}
+    </tr>
+  ))
+}
+
 export function EmptyState({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
     <div className="state">

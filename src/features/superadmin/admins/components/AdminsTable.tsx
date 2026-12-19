@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Skeleton } from '@/components/ui/States'
+import { TableSkeletonRows } from '@/components/ui/States'
 import { formatDate } from '@/lib/format'
 import type { CompanyAdmin } from '../types'
 
@@ -18,17 +18,10 @@ export function AdminsTable({ admins }: { admins: CompanyAdmin[] }) {
   )
 }
 
-export function AdminsTableSkeleton({ rows = 5 }: { rows?: number }) {
+export function AdminsTableSkeleton() {
   return (
     <TableFrame busy>
-      {Array.from({ length: rows }, (_, i) => (
-        <tr key={i}>
-          <td><Skeleton width="60%" /></td>
-          <td><Skeleton width="75%" /></td>
-          <td><Skeleton width="55%" /></td>
-          <td><Skeleton width="50%" /></td>
-        </tr>
-      ))}
+      <TableSkeletonRows columns={4} />
     </TableFrame>
   )
 }

@@ -9,5 +9,9 @@ export const PATHS = {
   },
   admin: {
     dashboard: '/admin',
+    employees: '/admin/employees',
+    attendance: '/admin/attendance',
+    leaveTypes: '/admin/leave/types',
+    leaveRequests: '/admin/leave/requests',
   },
 } as const

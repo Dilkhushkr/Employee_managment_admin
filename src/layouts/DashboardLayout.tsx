@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import { Suspense, useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { LogOut, Menu, ShieldCheck, X } from 'lucide-react'
+import { Loader2, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
 import { RoleBadge } from '@/components/ui/RoleBadge'
 import { useLogout } from '@/features/auth/useLogout'
 import type { AuthUser, Role } from '@/features/auth/types'
@@ -54,7 +54,19 @@ export function DashboardLayout({ user, role, children }: DashboardLayoutProps) 
             <span className="hide-sm">Logout</span>
           </button>
         </header>
-        <main className="content">{children}</main>
+        <main className="content">
+          {/* Shown for a moment while a page's code downloads on first visit. */}
+          <Suspense
+            fallback={
+              <div className="page-loading" role="status">
+                <Loader2 className="spin" size={24} aria-hidden />
+                <span>Loading…</span>
+              </div>
+            }
+          >
+            {children}
+          </Suspense>
+        </main>
       </div>
     </div>
   )
