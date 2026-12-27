@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { TableSkeletonRows } from '@/components/ui/States'
 import { formatDate } from '@/lib/format'
+import { companyDetailOf } from '@/routes/paths'
 import type { CompanyAdmin } from '../types'
 
 export function AdminsTable({ admins }: { admins: CompanyAdmin[] }) {
@@ -10,7 +12,15 @@ export function AdminsTable({ admins }: { admins: CompanyAdmin[] }) {
         <tr key={admin._id}>
           <td className="cell-strong">{admin.name}</td>
           <td>{admin.email}</td>
-          <td>{admin.companyId?.name ?? '—'}</td>
+          <td>
+            {admin.companyId ? (
+              <Link to={companyDetailOf(admin.companyId._id)} className="text-link">
+                {admin.companyId.name}
+              </Link>
+            ) : (
+              '—'
+            )}
+          </td>
           <td className="cell-muted">{formatDate(admin.createdAt)}</td>
         </tr>
       ))}

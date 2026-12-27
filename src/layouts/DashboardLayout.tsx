@@ -27,8 +27,8 @@ export function DashboardLayout({ user, role, children }: DashboardLayoutProps) 
           </button>
         </div>
         <nav className="sidebar-nav">
-          {NAV_BY_ROLE[role].map(({ label, to, icon: Icon }) => (
-            <NavLink key={to} to={to} end onClick={() => setMenuOpen(false)} className={({ isActive }) => ['nav-link', isActive ? 'active' : ''].join(' ')}>
+          {NAV_BY_ROLE[role].map(({ label, to, icon: Icon, matchNested }) => (
+            <NavLink key={to} to={to} end={!matchNested} onClick={() => setMenuOpen(false)} className={({ isActive }) => ['nav-link', isActive ? 'active' : ''].join(' ')}>
               <Icon size={18} aria-hidden />
               {label}
             </NavLink>
